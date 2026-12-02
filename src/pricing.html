@@ -244,6 +244,56 @@ function GenreSection({ genre, index }) {
   );
 }
 
+const daishiCards = [
+  { name: '3面台紙', price: '¥33,000', img: '３面_赤黒の小花柄/3-kobana-02.jpg', rows: [['和紙の種類', '3種類'], ['入るお写真', '六つ切り3枚']] },
+  { name: '2面台紙', price: '¥27,500', img: '2面_青の丸柄/2-blue-02.jpg', rows: [['和紙の種類', '2種類'], ['入るお写真', '六つ切り2枚']] },
+];
+
+function DaishiSection({ index }) {
+  return (
+    <section id="daishi" style={{ padding: '72px 0', background: index % 2 === 0 ? 'var(--bg)' : 'var(--bg-white)', borderBottom: '1px solid var(--border)' }}>
+      <div className="container">
+        <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 56, alignItems: 'start' }} className="pricing-row">
+          <div>
+            <p style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--accent)', marginBottom: 6 }}>Photo Album</p>
+            <h2 style={{ fontFamily: 'var(--serif)', fontSize: 22, fontWeight: 400, marginBottom: 14 }}>フォトアルバム・台紙</h2>
+            <div style={{ width: 24, height: 1, background: 'var(--accent)', marginBottom: 14 }}/>
+            <p style={{ fontSize: 15, color: 'var(--text-mid)', lineHeight: 1.9 }}>富山・八尾の桂樹舎さんが一つひとつ手作りする、オリジナルの和紙台紙です。撮影のお写真を六つ切りにプリントして、台紙に入れてお届けします。</p>
+            <div style={{ marginTop: 20, padding: '12px 14px', background: 'var(--accent-light)', fontSize: 11, color: 'var(--text)', lineHeight: 1.8 }}>
+              撮影料金とは別のオプションです。撮影時でも、撮影後でもご注文いただけます。
+            </div>
+          </div>
+          <div>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 24 }} className="plan-cards">
+              {daishiCards.map(c => (
+                <div key={c.name} style={{ border: '1px solid var(--border)', background: 'var(--bg-white)', flex: 1, minWidth: 180 }}>
+                  <img src={encodeURI('images/daishi/' + c.img)} alt={c.name} loading="lazy" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block' }} />
+                  <div style={{ padding: '24px 24px 28px' }}>
+                    <p style={{ fontSize: 10, color: 'var(--accent)', letterSpacing: '0.12em', marginBottom: 4 }}>{c.name}</p>
+                    <p style={{ fontFamily: 'var(--serif)', fontSize: 28, fontWeight: 400, marginBottom: 4, marginTop: 8 }}>{c.price}</p>
+                    <p style={{ fontSize: 10, color: 'var(--text-mid)', marginBottom: 20 }}>税込 / 送料込み</p>
+                    <div style={{ borderTop: '1px solid var(--border)', paddingTop: 16, display: 'flex', flexDirection: 'column', gap: 7 }}>
+                      {c.rows.map(([k, v]) => (
+                        <div key={k} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+                          <span style={{ color: 'var(--text-mid)' }}>{k}</span><span>{v}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p style={{ fontSize: 13, color: 'var(--text-mid)', lineHeight: 1.8 }}>・お届けまで、お写真をお選びいただいてから1ヶ月半が目安です。</p>
+            <div style={{ marginTop: 20 }}>
+              <a href="daishi.html" className="btn btn--primary" style={{ fontSize: 11, padding: '11px 24px' }}>詳しくはこちら</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   return (
     <>
@@ -263,7 +313,7 @@ function App() {
         <div style={{ position: 'sticky', top: 88, zIndex: 100, background: 'var(--bg-cream)', borderBottom: '1px solid var(--border)', padding: '14px 0' }}>
           <div className="container" style={{ maxWidth: 1080, overflowX: 'auto' }}>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-              {genres.map(g => (
+              {[...genres, { id: 'daishi', label: 'フォトアルバム・台紙' }].map(g => (
                 <a key={g.id} href={`#${g.id}`}
                   style={{
                     padding: '8px 18px', fontSize: 12, letterSpacing: '0.06em',
@@ -290,6 +340,7 @@ function App() {
 
         {/* Genre sections */}
         {genres.map((g, i) => <GenreSection key={g.id} genre={g} index={i} />)}
+        <DaishiSection index={genres.length} />
 
         {/* Common notes */}
         <section style={{ padding: '60px 0', background: 'var(--bg-cream)' }}>

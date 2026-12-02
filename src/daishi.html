@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オリジナル和紙台紙 | いち日写真館</title>
+<meta name="description" content="富山・八尾の桂樹舎さんと作った、いち日写真館だけのオリジナル和紙台紙。3面台紙・2面台紙、全5種類。撮影されたお客様のためのオプションです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="いち日写真館">
+<meta property="og:title" content="オリジナル和紙台紙 | いち日写真館">
+<meta property="og:description" content="富山・八尾の桂樹舎さんと作った、いち日写真館だけの写真台紙。3面台紙・2面台紙、全5種類。">
+<meta property="og:url" content="https://hitoandhito.com/daishi.html">
+<meta property="og:image" content="https://hitoandhito.com/images/daishi/%EF%BC%93%E9%9D%A2_%E8%B5%A4%E9%BB%92%E3%81%AE%E5%B0%8F%E8%8A%B1%E6%9F%84/3-kobana-02.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18487044592"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18487044592');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAFAF7;--bg-cream:#F2EDE6;--bg-white:#FFFFFF;
+  --text:#1a1818;--text-mid:#1a1818;--text-light:#9A948C;
+  --accent:#C07B5E;--accent-light:#E8D5C8;--border:#E2DDD7;
+  --line:#06C755;--line-dark:#05A847;
+  --serif:'Noto Serif JP',Georgia,serif;
+  --sans:'Noto Sans JP',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{max-width:800px;margin:0 auto;padding:0 32px}
+@media(max-width:600px){.container{padding:0 20px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 32px;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:0.08em;border:1px solid var(--text);color:var(--text);background:transparent;cursor:pointer;transition:background 0.2s,color 0.2s;text-decoration:none}
+.btn:hover{background:var(--text);color:var(--bg)}
+.btn--line{background:var(--line);border-color:var(--line);color:#fff}
+.btn--line:hover{background:var(--line-dark);border-color:var(--line-dark);color:#fff}
+.btn--sm{padding:10px 20px;font-size:11px}
+</style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SG2NXMZXGD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SG2NXMZXGD');
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+const LINE_URL = 'https://lin.ee/pSxLqqB';
+const BASE = 'images/daishi/';
+
+// 和紙ごとの写真（images/daishi の中のフォルダ名・ファイル名）
+const PRODUCTS = {
+  3: {
+    label: '3面台紙',
+    price: '33,000円',
+    papers: [
+      {
+        name: '赤黒の小花柄', color: '#D4252B', dir: '３面_赤黒の小花柄/',
+        photos: [
+          ['3-kobana-02.jpg', '赤い小花柄の和紙と黒い布の3面台紙の表紙'],
+          ['3-kobana-01.jpg', '3面台紙を斜めから見たところ'],
+          ['3-kobana-03.jpg', '3面台紙を開いたところ（写真を入れる部分）'],
+          ['3-kobana-04.jpg', '3面台紙を平らに開いたところ'],
+          ['3-kobana-06.jpg', '表紙の角のアップ'],
+          ['3-kobana-05.jpg', '中枠と綴じ部分のアップ'],
+        ],
+      },
+      {
+        name: '緑のまめ柄', color: '#4F7A2E', dir: '3面_緑のまめ柄/',
+        photos: [
+          ['3-mame-green-02.jpg', '緑のまめ柄の和紙と生成り色の布の3面台紙の表紙'],
+          ['3-mame-green-01.jpg', '3面台紙を斜めから見たところ'],
+          ['3-mame-green-03.jpg', '3面台紙を開いて、写真を入れたところ'],
+          ['3-mame-green-04.jpg', '3面台紙を平らに開いたところ'],
+          ['3-mame-green-05.jpg', '和紙のまめ柄のアップ'],
+          ['3-mame-green-06.jpg', '表紙の角のアップ'],
+        ],
+      },
+      {
+        name: '桃のまめ柄', color: '#E8A5B1', dir: '3面_桃のまめ柄/',
+        photos: [
+          ['3-mame-pink-02.jpg', '赤いまめ柄の和紙とピンクの布の3面台紙の表紙'],
+          ['3-mame-pink-01.jpg', '3面台紙を斜めから見たところ'],
+          ['3-mame-pink-03.jpg', '3面台紙を開いて、写真を入れたところ'],
+          ['3-mame-pink-04.jpg', '3面台紙を平らに開いたところ'],
+          ['3-mame-pink-05.jpg', '和紙のまめ柄のアップ'],
+        ],
+      },
+    ],
+  },
+  2: {
+    label: '2面台紙',
+    price: '27,500円',
+    papers: [
+      {
+        name: '青の丸柄', color: '#1F6FB5', dir: '2面_青の丸柄/',
+        photos: [
+          ['2-blue-02.jpg', '青い布と青の丸柄の和紙の2面台紙の表紙'],
+          ['2-blue-01.jpg', '2面台紙を斜めから見たところ'],
+          ['2-blue-03.jpg', '2面台紙を開いたところ'],
+          ['2-blue-04.jpg', '2面台紙を平らに開いたところ'],
+          ['2-blue-05.jpg', '和紙の丸柄と布の境目のアップ'],
+          ['2-blue-08.jpg', '表紙の角のアップ'],
+          ['2-blue-06.jpg', '綴じ部分のアップ'],
+          ['2-blue-07.jpg', '中枠の角のアップ'],
+        ],
+      },
+      {
+        name: '赤の丸柄', color: '#C8283C', dir: '2面_赤の丸柄/',
+        photos: [
+          ['2-red-02.jpg', 'ピンクの布と赤の丸柄の和紙の2面台紙の表紙'],
+          ['2-red-01.jpg', '2面台紙を斜めから見たところ'],
+          ['2-red-03.jpg', '2面台紙を開いたところ'],
+          ['2-red-04.jpg', '2面台紙を平らに開いたところ'],
+          ['2-red-05.jpg', '和紙の丸柄と布の境目のアップ'],
+          ['2-red-06.jpg', '中枠の角のアップ'],
+        ],
+      },
+    ],
+  },
+};
+
+const imgSrc = (paper, file) => encodeURI(BASE + paper.dir + file);
+
+function Nav() {
+  const [open, setOpen] = useState(false);
+  const links = [
+    { href: 'index.html', label: 'TOP' },
+    { href: 'index.html#menu', label: '撮影メニュー' },
+    { href: 'pricing.html', label: '料金' },
+    { href: 'gallery.html', label: 'ギャラリー' },
+    { href: 'photographer.html', label: 'ABOUT' },
+  ];
+  return (
+    <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000, background: '#F2EDE6', borderBottom: '1px solid var(--border)', backdropFilter: 'blur(8px)' }}>
+      <div style={{ maxWidth: 1080, margin: '0 auto', padding: '0 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 88 }}>
+        <a href="index.html"><img src="images/logo.png" alt="いち日写真館" style={{ height: 56, width: 'auto' }}/></a>
+        <nav style={{ display: 'flex', gap: 44, alignItems: 'center' }} className="desk-nav">
+          {links.map(l => (
+            <a key={l.href} href={l.href} style={{ fontSize: 12, letterSpacing: '0.08em', color: 'var(--text-mid)', transition: 'color 0.2s' }}
+              onMouseEnter={e => e.target.style.color = 'var(--accent)'}
+              onMouseLeave={e => e.target.style.color = 'var(--text-mid)'}
+            >{l.label}</a>
+          ))}
+          <a href={LINE_URL} target="_blank" rel="noopener" className="btn btn--line btn--sm">LINEで相談する</a>
+        </nav>
+        <button onClick={() => setOpen(!open)} className="ham-btn" aria-label="メニュー" style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 5, padding: 4 }}>
+          {[0,1,2].map(i => <span key={i} style={{ display: 'block', width: 22, height: 1, background: 'var(--text)' }}/>)}
+        </button>
+      </div>
+      {open && (
+        <div style={{ background: 'var(--bg-white)', borderTop: '1px solid var(--border)', padding: '20px 32px 28px' }}>
+          {links.map(l => <a key={l.href} href={l.href} onClick={() => setOpen(false)} style={{ display: 'block', padding: '12px 0', fontSize: 14, borderBottom: '1px solid var(--border)', color: 'var(--text)' }}>{l.label}</a>)}
+          <a href={LINE_URL} target="_blank" rel="noopener" className="btn btn--line" style={{ marginTop: 20, display: 'inline-flex' }}>LINEで相談する</a>
+        </div>
+      )}
+      <style>{`@media(min-width:800px){.ham-btn{display:none !important}}@media(max-width:799px){.desk-nav{display:none !important}}`}</style>
+    </header>
+  );
+}
+
+function LineIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 40 40" fill="currentColor">
+      <path d="M20 4C11.163 4 4 10.268 4 18c0 4.773 2.678 8.98 6.8 11.6-.3 1.1-1.07 3.97-1.23 4.59-.2.77.28 1.76 1.15 1.27.7-.4 5.57-3.7 7.84-5.22C19.17 30.42 19.59 30.43 20 30.43c8.837 0 16-6.268 16-14 0-7.732-7.163-12.43-16-12.43z"/>
+    </svg>
+  );
+}
+
+function SectionTitle({ en, children }) {
+  return (
+    <div style={{ marginBottom: 28 }}>
+      <p style={{ fontSize: 11, letterSpacing: '0.2em', color: 'var(--accent)', marginBottom: 8 }}>{en}</p>
+      <h2 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(20px,2.4vw,26px)', fontWeight: 400, paddingBottom: 14, borderBottom: '1px solid var(--border)' }}>{children}</h2>
+    </div>
+  );
+}
+
+function App() {
+  const [face, setFace] = useState(3);
+  const [paperIdx, setPaperIdx] = useState(0);
+  const [photoIdx, setPhotoIdx] = useState(0);
+
+  const product = PRODUCTS[face];
+  const paper = product.papers[paperIdx];
+  const photo = paper.photos[photoIdx];
+
+  const pickFace = (n) => { setFace(n); setPaperIdx(0); setPhotoIdx(0); };
+  const pickPaper = (i) => { setPaperIdx(i); setPhotoIdx(0); };
+
+  const toggle = (on) => ({
+    minHeight: 48, padding: '0 22px', fontFamily: 'var(--sans)', fontSize: 14, letterSpacing: '0.06em', cursor: 'pointer',
+    border: '1px solid ' + (on ? 'var(--text)' : '#C9C1B6'),
+    background: on ? 'var(--text)' : '#FFFFFF',
+    color: on ? '#FFFFFF' : 'var(--text)',
+  });
+
+  const specs = [
+    ['価格', '3面台紙 33,000円／2面台紙 27,500円（税込・送料込み）'],
+    ['種類', '3面台紙 3種類／2面台紙 2種類'],
+    ['写真', '六つ切りプリント（3面は3枚、2面は2枚）'],
+    ['サイズ', ['3面台紙：たて 31cm × よこ 32cm × 厚み 2.3cm', '2面台紙：たて 31cm × よこ 31cm × 厚み 1.5cm']],
+    ['制作', '桂樹舎（富山市八尾町）'],
+    ['ご購入いただける方', 'いち日写真館で撮影されたお客様（東京・富山、過去の撮影も含む）'],
+    ['お届けまで', 'お写真を選んでご連絡いただいてから、1ヶ月半が目安です'],
+  ];
+
+  const steps = [
+    '台紙のタイプ（3面・2面）と和紙の種類を選びます',
+    '台紙に入れるお写真を選びます（3面は3枚、2面は2枚）',
+    'お写真をセットしてお届けします（選んでいただいたお写真のご連絡から、1ヶ月半が目安です）',
+    '到着後に、お支払いのご案内をします',
+  ];
+
+  return (
+    <>
+      <Nav />
+      <div style={{ paddingTop: 88 }}>
+
+        {/* 商品エリア */}
+        <div style={{ padding: '56px 32px 72px', background: 'var(--bg)' }}>
+          <div className="daishi-main">
+
+            {/* ギャラリー */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
+              <img key={paper.dir + photo[0]} src={imgSrc(paper, photo[0])} alt={photo[1]} style={{ width: '100%', aspectRatio: '4/3', objectFit: 'contain', background: 'var(--bg-cream)' }}/>
+              <div className="daishi-thumbs">
+                {paper.photos.map((p, i) => (
+                  <button key={p[0]} type="button" onClick={() => setPhotoIdx(i)} aria-label={p[1]} aria-pressed={i === photoIdx}
+                    style={{ padding: 0, border: 0, background: 'none', cursor: 'pointer', minHeight: 44, outline: i === photoIdx ? '2px solid var(--text)' : 'none', outlineOffset: 1 }}>
+                    <img src={imgSrc(paper, p[0])} alt="" loading="lazy" style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover' }}/>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 商品情報 */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 26, minWidth: 0 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <p style={{ fontSize: 12, letterSpacing: '0.2em', color: 'var(--text-light)' }}>桂樹舎 × いち日写真館</p>
+                <h1 style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 'clamp(24px,3vw,30px)', lineHeight: 1.5, letterSpacing: '0.06em' }}>オリジナル和紙台紙</h1>
+                <p style={{ fontFamily: 'var(--serif)', fontSize: 26 }}>
+                  {product.price}
+                  <span style={{ fontFamily: 'var(--sans)', fontSize: 12, color: 'var(--text-light)' }}>（税込・送料込み）</span>
+                </p>
+              </div>
+
+              <fieldset style={{ border: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <legend style={{ padding: 0, marginBottom: 10, fontSize: 13, fontWeight: 500 }}>タイプ</legend>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                  {[3, 2].map(n => (
+                    <button key={n} type="button" onClick={() => pickFace(n)} aria-pressed={face === n} style={toggle(face === n)}>{PRODUCTS[n].label}</button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset style={{ border: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <legend style={{ padding: 0, marginBottom: 10, fontSize: 13, fontWeight: 500 }}>和紙の種類：{paper.name}</legend>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+                  {product.papers.map((p, i) => (
+                    <button key={p.name} type="button" onClick={() => pickPaper(i)} aria-pressed={i === paperIdx} aria-label={p.name}
+                      style={{ width: 52, height: 52, borderRadius: '50%', cursor: 'pointer', fontFamily: 'var(--sans)', fontSize: 13, color: 'var(--text)', background: p.color, border: '2px solid ' + (i === paperIdx ? 'var(--text)' : '#FFFFFF'), boxShadow: '0 0 0 1px #C9C1B6' }}>
+                      {i + 1}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              <ul style={{ listStyle: 'none', paddingTop: 18, borderTop: '1px solid var(--border)', fontSize: 13, color: '#4A4540', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <li>・いち日写真館で撮影されたお客様のためのオプションです（撮影料金とは別）</li>
+                <li>・撮影したお写真を六つ切りでプリントし、セットしてお届けします</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* 商品について */}
+        <div style={{ padding: '64px 32px', background: 'var(--bg-cream)' }}>
+          <div className="container">
+            <SectionTitle en="ABOUT">商品について</SectionTitle>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16, fontSize: 15, color: '#4A4540', lineHeight: 2 }}>
+              <p>富山・八尾の桂樹舎さんと作った、いち日写真館だけの写真台紙です。富山店は、私にとって故郷への恩返しのような場所。写真台紙を作るなら桂樹舎さんに、と願い叶って商品になりました。</p>
+              <p>3面台紙は3種類、2面台紙は2種類を用意しています。挿入できる写真は縦でも横でも、お好きな写真を選べる設計になっています。</p>
+              <p>表面は全て和紙で作られているので、水に弱いことにご注意ください。経年劣化を楽しんでいただけると嬉しいです。</p>
+            </div>
+            <div className="daishi-pair" style={{ marginTop: 32 }}>
+              <img src={encodeURI(BASE + '３面_赤黒の小花柄/3-kobana-06.jpg')} alt="和紙の小花柄と表紙の角のアップ" loading="lazy" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover' }}/>
+              <img src={encodeURI(BASE + '３面_赤黒の小花柄/3-kobana-05.jpg')} alt="中枠と綴じ部分のアップ" loading="lazy" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover' }}/>
+            </div>
+          </div>
+        </div>
+
+        {/* ご注文の流れ */}
+        <div style={{ padding: '64px 32px', background: 'var(--bg)' }}>
+          <div className="container">
+            <SectionTitle en="FLOW">ご注文の流れ</SectionTitle>
+            <p style={{ fontSize: 15, color: '#4A4540', lineHeight: 2, marginBottom: 28 }}>
+              撮影時にご注文いただけます。<br/>
+              撮影後のご注文も可能です。その際は、公式LINEから「台紙希望」とお知らせください。
+            </p>
+            <div style={{ marginBottom: 40 }}>
+              <a href={LINE_URL} target="_blank" rel="noopener" className="btn btn--line" style={{ minHeight: 54, fontSize: 14, letterSpacing: '0.12em' }}>
+                <LineIcon />
+                LINEでお申し込み・ご相談
+              </a>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              {steps.map((s, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'stretch' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 48, flexShrink: 0 }}>
+                    <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <span style={{ fontFamily: 'var(--serif)', fontSize: 15, color: '#fff' }}>{i + 1}</span>
+                    </div>
+                    {i < steps.length - 1 && <div style={{ width: 1, flex: 1, background: 'var(--border)', margin: '8px 0' }}/>}
+                  </div>
+                  <div style={{ flex: 1, paddingBottom: i < steps.length - 1 ? 28 : 0, paddingLeft: 16, paddingTop: 5 }}>
+                    <p style={{ fontSize: 15, color: '#4A4540', lineHeight: 1.9 }}>{s}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 仕様 */}
+        <div style={{ padding: '64px 32px', background: 'var(--bg-cream)' }}>
+          <div className="container">
+            <SectionTitle en="SPEC">仕様</SectionTitle>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+              <tbody>
+                {specs.map(([k, v], i) => (
+                  <tr key={k} style={{ borderBottom: '1px solid var(--border)' }}>
+                    <th scope="row" style={{ textAlign: 'left', fontWeight: 500, padding: '14px 16px 14px 0', width: '30%', verticalAlign: 'top' }}>{k}</th>
+                    <td style={{ padding: '14px 0', lineHeight: 1.9 }}>
+                      {Array.isArray(v) ? v.map((line, j) => <div key={j}>{line}</div>) : v}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style={{ fontSize: 13, color: 'var(--text-light)', marginTop: 16 }}>
+              一つ一つ手作りのため、個体差がございます。寸法も若干異なることがございます。
+            </p>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div style={{ padding: '72px 32px 80px', background: 'var(--bg)' }}>
+          <div className="container" style={{ textAlign: 'center' }}>
+            <p style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(20px,2.6vw,28px)', fontWeight: 400, marginBottom: 16, lineHeight: 1.8 }}>
+              台紙のご注文・ご相談は、<br className="sp-show"/>公式LINEから
+            </p>
+            <p style={{ fontSize: 15, lineHeight: 2, marginBottom: 32 }}>
+              「台紙希望」とお知らせください。
+            </p>
+            <a href={LINE_URL} target="_blank" rel="noopener" className="btn btn--line" style={{ fontSize: 15, padding: '16px 40px' }}>
+              <LineIcon />
+              LINEで相談する
+            </a>
+          </div>
+        </div>
+
+        <footer style={{ background: 'var(--text)', color: 'rgba(255,255,255,0.7)', padding: '40px 0 28px' }}>
+          <div style={{ maxWidth: 1080, margin: '0 auto', padding: '0 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+            <a href="index.html">
+              <img src="images/logo.png" alt="いち日写真館" style={{ height: 28, width: 'auto', filter: 'invert(1)', opacity: 0.85 }}/>
+            </a>
+            <p style={{ fontSize: 11 }}>© 2026 いち日写真館. All rights reserved.</p>
+            <a href="https://biz.hitoandhito.com/" target="_blank" rel="noopener" style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)' }}>ビジネスフォト → hito&hito</a>
+          </div>
+        </footer>
+
+      </div>
+
+      <style>{`
+        .daishi-main { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
+        .daishi-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        .daishi-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .sp-show { display: none; }
+        @media(max-width:760px) {
+          .daishi-main { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+          .daishi-pair { grid-template-columns: minmax(0, 1fr); }
+          .sp-show { display: inline; }
+        }
+      `}</style>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
